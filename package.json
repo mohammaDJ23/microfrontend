@@ -1,0 +1,19 @@
+{
+  "name": "microfrontend",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "container",
+    "dashboard", 
+    "users",
+    "products"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace=container\" \"npm run dev --workspace=dashboard\" \"npm run dev --workspace=users\" \"npm run dev --workspace=products\"",
+    "build": "npm run build --workspaces",
+    "serve": "concurrently \"npm run serve --workspace=container\" \"npm run serve --workspace=dashboard\" \"npm run serve --workspace=users\" \"npm run serve --workspace=products\""
+  },
+  "devDependencies": {
+    "concurrently": "^7.6.0"
+  }
+}
